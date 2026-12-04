@@ -1,6 +1,6 @@
 # Gladmile: Privacy policy
 
-_Draft, December 2, 2026_
+_Draft, December 4, 2026_
 
 Gladmile is made by Gati Labs LLC, a New York limited liability company. It's built so your health data stays with you. It has no account, no server and no advertising, and it doesn't use outside analytics or tracking tools. This policy explains what it reads, what it keeps, and when anything leaves your iPhone.
 
@@ -66,7 +66,7 @@ Delete all data in Settings removes everything Gladmile keeps, apart from the re
 
 ## Children
 
-Gladmile is for people 18 or older and isn't meant for children.
+Gladmile is for ages 13 and up and isn't meant for children under 13. If you're under 18, use it only with a parent's or guardian's permission.
 
 ## Changes to this policy
 

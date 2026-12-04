@@ -8,6 +8,7 @@ copy them here and run:
 
 The app's name, coach and domain live in the three lines below, so a rename is quick.
 """
+import hashlib
 import html
 import pathlib
 import re
@@ -19,6 +20,8 @@ MAKER = "Gati Labs LLC"
 EMAIL = f"hello@{DOMAIN}"
 
 root = pathlib.Path(__file__).resolve().parent
+# The stylesheet link carries a short fingerprint of style.css, so a browser never shows a new page with an old, cached stylesheet.
+STYLE_VERSION = hashlib.sha256((root / "style.css").read_bytes()).hexdigest()[:8]
 NAV = [("/#how", "How it works"), ("/support.html", "Support"), ("/privacy.html", "Privacy")]
 
 
@@ -42,7 +45,7 @@ def page(filename, title, description, body):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={STYLE_VERSION}">
 </head>
 <body>
 <header>

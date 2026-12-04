@@ -41,6 +41,13 @@ def page(filename, title, description, body):
 <meta name="description" content="{html.escape(description)}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://{DOMAIN}/{"" if filename == "index.html" else filename}">
+<meta property="og:image" content="https://{DOMAIN}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{APP}: Today's run, set by last night. A run on iPhone and Apple Watch.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -135,9 +142,9 @@ home = f"""<section class="sky hero">
       <div class="buttons"><a class="btn gold" href="#how">See how it works</a><a class="btn line" href="/privacy.html">Privacy</a></div>
       <div class="facts"><span>Coming soon to the App Store</span><span>iPhone and Apple Watch</span><span>No account</span></div>
     </div>
-    <div class="devices" role="img" aria-label="A run in {APP} on iPhone and Apple Watch: the main run, 6 minutes 18 seconds left in this step, walk next for 1 minute 30, heart rate 132">
-      <div class="phone"><img src="/assets/screen-run.jpg" alt="" width="780" height="1688"><span class="island" aria-hidden="true"></span></div>
-      <div class="watch"><span class="band" aria-hidden="true"></span><div class="case"><span class="crown" aria-hidden="true"></span><span class="side-button" aria-hidden="true"></span><div class="face"><img src="/assets/screen-watch-run.png" alt="" width="380" height="472"></div></div></div>
+    <div class="devices" role="img" aria-label="An easy run in {APP} on iPhone and Apple Watch: the main run with about 3 minutes left, a 5-minute cool-down next, 0.46 miles at 10 minutes 32 seconds a mile">
+      <div class="phone"><img src="/assets/screen-run.jpg" alt="" width="780" height="1694"></div>
+      <div class="watch"><span class="band" aria-hidden="true"></span><div class="case"><span class="crown" aria-hidden="true"></span><span class="side-button" aria-hidden="true"></span><div class="face"><img src="/assets/screen-watch-run.png" alt="" width="416" height="496"></div></div></div>
     </div>
   </div>
 </section>

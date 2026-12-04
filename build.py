@@ -19,7 +19,7 @@ MAKER = "Gati Labs LLC"
 EMAIL = f"hello@{DOMAIN}"
 
 root = pathlib.Path(__file__).resolve().parent
-NAV = [("/index.html", "Home"), ("/support.html", "Support"), ("/privacy.html", "Privacy")]
+NAV = [("/#how", "How it works"), ("/support.html", "Support"), ("/privacy.html", "Privacy")]
 
 
 def page(filename, title, description, body):
@@ -33,18 +33,49 @@ def page(filename, title, description, body):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1B2560">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(description)}">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<nav><div class="wrap"><a class="brand" href="/index.html"><img src="/assets/apple-touch-icon.png" alt="">{APP}</a><div class="links">{nav}</div></div></nav>
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="34" height="34">{APP}</a>
+    <nav aria-label="Main">{nav}</nav>
+  </div>
+</header>
 <main>
 {body}
 </main>
-<footer><div class="wrap"><span>© 2026 {MAKER}</span><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a></div></footer>
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="wordmark" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="34" height="34">{APP}</a>
+        <p class="say">Coached by {COACH}.</p>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="/support.html">Support</a></li></ul>
+      </div>
+      <div>
+        <h3>{APP}</h3>
+        <ul><li><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms</a></li><li>Made by <a href="https://gati-labs.com">{MAKER}</a></li></ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© 2026 {MAKER}. All rights reserved.</p>
+      <p>Apple, iPhone, Apple Watch and Apple Health are trademarks of Apple Inc. {APP} is for general fitness and information, and isn't medical advice.</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
 """
@@ -76,94 +107,114 @@ def markdown_to_html(md):
     return "\n".join(out).replace("</ul>\n<ul>", "\n")
 
 
-def legal_page(source):
-    text = (root / "legal" / source).read_text(encoding="utf-8")
-    return f'<div class="narrow page">\n{markdown_to_html(text)}\n</div>'
+def page_head(label, title, lede):
+    return f"""<section class="sky page-hero"><div class="narrow"><span class="label">{label}</span><h1>{title}</h1>{f'<p class="lede">{lede}</p>' if lede else ''}</div></section>"""
 
 
-home = f"""<section class="hero">
+def legal_page(source, label):
+    text = (root / "legal" / source).read_text(encoding="utf-8").strip()
+    first, _, rest = text.partition("\n\n")
+    title = first.lstrip("# ").split(": ", 1)[-1]
+    lede = ""
+    if rest.startswith("_"):
+        status, _, rest = rest.partition("\n\n")
+        lede = inline(status.strip("_"))
+    return page_head(label, html.escape(title), lede) + f'\n<div class="narrow prose">\n{markdown_to_html(rest)}\n</div>'
+
+
+home = f"""<section class="sky hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">{APP}. Coached by {COACH}.</span>
-      <h1>Run with {COACH}. <em>Today's run, set by last night.</em></h1>
-      <p class="lede">{COACH} reads how you slept and recovered, then sets today's run: as planned, easier, or rest. A running coach for iPhone and Apple Watch.</p>
-      <p class="soon">Coming soon to the App Store.</p>
-      <div class="facts"><span class="chip">iPhone and Apple Watch</span><span class="chip">No account</span><span class="chip">Your data stays on your iPhone</span></div>
+      <span class="label">{APP}. Coached by {COACH}.</span>
+      <h1>Today's run, set by <em>last night.</em></h1>
+      <p class="lede">{COACH} reads how you slept and recovered, then sets today's run: as planned, easier, or rest. Your iPhone and Apple Watch guide every step, from the warm-up to the last stretch.</p>
+      <div class="from"><span class="pacer" aria-hidden="true"></span><span><small>From {COACH}</small>You slept well and your heart rate is steady. Today is a good day to run.</span></div>
+      <div class="buttons"><a class="btn gold" href="#how">See how it works</a><a class="btn line" href="/privacy.html">Privacy</a></div>
+      <div class="facts"><span>Coming soon to the App Store</span><span>iPhone and Apple Watch</span><span>No account</span></div>
     </div>
-    <div class="card coach-card" aria-label="How {COACH} sets today's run">
-      <div class="coach-row"><div class="pacer" aria-hidden="true"></div><div><b>{COACH}</b><small>Your running coach</small></div></div>
-      <div class="step-line"><span class="n">1</span><div><b>{COACH} reads your night.</b><span>Sleep, heart rate and heart rate variability.</span></div></div>
-      <div class="step-line"><span class="n">2</span><div><b>Then sets today's run.</b><span>As planned, easier, or rest.</span></div></div>
-      <div class="days" aria-hidden="true"><span class="day ready">As planned</span><span class="day easier">Easier</span><span class="day rest">Rest</span></div>
+    <div class="devices" role="img" aria-label="A run in {APP} on iPhone and Apple Watch: the main run, 6 minutes 18 seconds left in this step, walk next for 1 minute 30, heart rate 132">
+      <div class="phone"><img src="/assets/screen-run.jpg" alt="" width="780" height="1688"><span class="island" aria-hidden="true"></span></div>
+      <div class="watch"><span class="band" aria-hidden="true"></span><div class="case"><span class="crown" aria-hidden="true"></span><span class="side-button" aria-hidden="true"></span><div class="face"><img src="/assets/screen-watch-run.png" alt="" width="380" height="472"></div></div></div>
+    </div>
+  </div>
+</section>
+<section style="padding-block:0">
+  <div class="wrap numbers">
+    <div><b>2<small>min</small></b><span>to set up. Pick your run days and your goal.</span></div>
+    <div><b>10<small>min</small></b><span>for a first run with no questions. Just time, distance and pace.</span></div>
+    <div><b>0<small>accounts</small></b><span>Your readings stay on your iPhone and Apple Watch.</span></div>
+  </div>
+</section>
+<section id="how">
+  <div class="wrap">
+    <div class="center stack"><span class="label">How it works</span><h2>One clear run a day.</h2><p class="lede">Most plans treat every day the same. {APP} starts with how you are today.</p></div>
+    <div class="grid">
+      <div><h3>{COACH} reads your night.</h3><p>Sleep, heart rate and heart rate variability from Apple Health, each compared with your own usual.</p></div>
+      <div><h3>Then sets today's run.</h3><p>A good night keeps the plan. A short one makes it easier, or turns it into rest, and {COACH} tells you why.</p><div class="chips"><span class="chip ready">As planned</span><span class="chip easier">Easier</span><span class="chip rest">Rest</span></div></div>
+      <div><h3>Your wrist guides every step.</h3><p>Your Apple Watch taps at each new step and records the run, with heart rate, distance and route, even without your iPhone.</p></div>
+    </div>
+  </div>
+</section>
+<section class="sky run-band">
+  <div class="wrap">
+    <span class="label">Every step has a colour</span>
+    <h2 style="margin-top:20px">Warm up, run, walk, <em>repeat.</em></h2>
+    <p class="lede" style="margin-top:18px">Each run is built from short steps. Each kind of step has its own colour, so one glance at your wrist tells you what comes next.</p>
+    <div class="track" aria-hidden="true"><i style="--c:var(--warm)"></i><i style="--c:var(--work)"></i><i style="--c:var(--recover)"></i><i style="--c:var(--work)"></i><i style="--c:var(--recover)"></i><i style="--c:var(--work)"></i><i style="--c:var(--easy)"></i><i style="--c:var(--stretch)"></i></div>
+    <div class="legend"><span style="--c:var(--warm)">Warm-up</span><span style="--c:var(--work)">Run</span><span style="--c:var(--recover)">Walk</span><span style="--c:var(--easy)">Cool-down</span><span style="--c:var(--stretch)">Stretch</span></div>
+  </div>
+</section>
+<section class="panel">
+  <div class="wrap">
+    <div class="center"><span class="label">What {APP} stands for</span></div>
+    <div class="grid">
+      <div><h3>Consistency, not streaks.</h3><p>Every run counts. A missed day eases the plan, so getting back out is simple. No streaks to lose.</p></div>
+      <div><h3>Built on research.</h3><p>{COACH}'s pacing, form and breathing tips rest on peer-reviewed research, with the studies linked in the app.</p></div>
+      <div><h3>Private by design.</h3><p>No account, no server, no AI model. Nothing leaves your iPhone unless you share it. <a href="/privacy.html">Read the privacy policy.</a></p></div>
     </div>
   </div>
 </section>
 <section>
-  <div class="wrap">
-    <div class="head"><h2>A coach that runs with you</h2><p class="lede">Most plans treat every day the same. {APP} starts with how you are today.</p></div>
-    <div class="grid3">
-      <article class="card feature"><span class="bar" style="--c:var(--action)"></span><h3>A plan that fits your week</h3><p>Pick your run days and your goal. Each run comes with a warm-up, walk and run steps, and a cool-down.</p></article>
-      <article class="card feature"><span class="bar" style="--c:var(--blue)"></span><h3>Guided on your wrist</h3><p>Your Apple Watch taps at each new step and saves the run to Apple Health with heart rate, distance and route.</p></article>
-      <article class="card feature"><span class="bar" style="--c:var(--pink)"></span><h3>Consistency, not streaks</h3><p>Every run counts. A missed day eases the plan, so getting back out is simple.</p></article>
-    </div>
-  </div>
-</section>
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="card">
-      <div class="head" style="margin-bottom:0"><h2>Private by design</h2><p class="lede">{APP} has no account, no server and no AI model. Your readings stay on your iPhone and Apple Watch. <a href="/privacy.html">Read the privacy policy.</a></p></div>
-    </div>
-  </div>
-</section>
-<section style="padding-top:0">
   <div class="narrow">
-    <div class="head"><h2>Questions</h2></div>
+    <div class="center stack" style="margin-bottom:40px"><h2>Questions</h2></div>
     <details><summary>What do I need?</summary><p>An iPhone, and an Apple Watch for the readings and the taps during a run. {APP} reads sleep, heart rate and heart rate variability from Apple Health, so another device that saves them there works too.</p></details>
     <details><summary>Is this medical advice?</summary><p>No. {APP} is for general fitness only. Consider talking to your doctor before you start a new exercise program, and stop if something feels wrong.</p></details>
+    <details><summary>When can I get it?</summary><p>{APP} is coming soon to the App Store. Write to <a href="mailto:{EMAIL}">{EMAIL}</a> and we'll tell you when it's out.</p></details>
     <details><summary>How do I get in touch?</summary><p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>. More help is on the <a href="/support.html">support page</a>.</p></details>
+  </div>
+</section>
+<section class="sky closing center">
+  <div class="wrap stack">
+    <h2>Let's <em>run.</em></h2>
+    <p class="lede">Coming soon to the App Store, for iPhone and Apple Watch.</p>
   </div>
 </section>"""
 
-support = f"""<div class="narrow page">
-<h1>Support</h1>
-<p class="status">We're glad to help. Write to us any time.</p>
-<div class="card">
+support = page_head("Support", "We're glad to help.", "Write to us any time.") + f"""
+<div class="narrow prose">
+<div class="contact">
   <h2>Contact</h2>
   <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> with your question. Beta testers can also use Send feedback in the app's settings.</p>
-  <p class="note">{APP} has no account and no server, so we can't see your data. If something looks wrong, tell us what you saw and on which screen, and include a screenshot if you can.</p>
+  <p>{APP} has no account and no server, so we can't see your data. If something looks wrong, tell us what you saw and on which screen, and include a screenshot if you can.</p>
 </div>
-<h2>Common questions</h2>
-<div class="card">
-  <h2>My readings are missing.</h2>
-  <p>Check that {APP} can read Apple Health: open the Health app, tap your picture, then Apps, then {APP}, and turn on the readings. Your Watch or other device also needs to have synced last night's data to your iPhone, which can take a little while after you wake.</p>
-</div>
-<div class="card">
-  <h2>How do I move my data to a new iPhone?</h2>
-  <p>{APP}'s data is included in your iPhone's iCloud Backup unless you turn that off in the app's settings. You can also use Export my data, then Import my data on the new iPhone.</p>
-</div>
-<div class="card">
-  <h2>Why is there a safety check?</h2>
-  <p>Setup ends with a short list, such as a heart condition or a recent injury. If any applies, {APP} plans no runs until you tap My doctor says I'm OK in the app's settings. Only your answer is kept, never which item applied.</p>
-</div>
-<div class="card">
-  <h2>How do I delete my data?</h2>
-  <p>Use Delete all data in the app's settings. This removes what {APP} keeps on your iPhone. Records that you accepted the terms and did the safety check stay, as the <a href="/privacy.html">privacy policy</a> explains. It doesn't touch Apple Health.</p>
-</div>
-<div class="card">
-  <h2>Who makes {APP}?</h2>
-  <p>{MAKER}, a New York limited liability company. Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-</div>
+<h2>My readings are missing.</h2>
+<p>Check that {APP} can read Apple Health: open the Health app, tap your picture, then Apps, then {APP}, and turn on the readings. Your Watch or other device also needs to have synced last night's data to your iPhone, which can take a little while after you wake.</p>
+<h2>How do I move my data to a new iPhone?</h2>
+<p>{APP}'s data is included in your iPhone's iCloud Backup unless you turn that off in the app's settings. You can also use Export my data, then Import my data on the new iPhone.</p>
+<h2>Why is there a safety check?</h2>
+<p>Setup ends with a short list, such as a heart condition or a recent injury. If any applies, {APP} plans no runs until you tap My doctor says I'm OK in the app's settings. Only your answer is kept, never which item applied.</p>
+<h2>How do I delete my data?</h2>
+<p>Use Delete all data in the app's settings. This removes what {APP} keeps on your iPhone. Records that you accepted the terms and did the safety check stay, as the <a href="/privacy.html">privacy policy</a> explains. It doesn't touch Apple Health.</p>
+<h2>Who makes {APP}?</h2>
+<p>{MAKER}, a New York limited liability company. Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </div>"""
 
-not_found = """<div class="narrow page">
-<h1>This page isn't here</h1>
-<p>The link may be old. <a href="/index.html">Go to the home page</a>.</p>
-</div>"""
+not_found = page_head("Page not found", "This page isn't here.", 'The link may be old. <a href="/">Go to the home page</a>.')
 
 pages = {
-    "index.html": (f"{APP}: Run with {COACH}", f"{APP} is a running coach for iPhone and Apple Watch. {COACH} reads your night, then sets today's run.", home),
-    "privacy.html": (f"{APP}: Privacy policy", f"What {APP} reads, keeps and shares. No account, no server, no advertising.", legal_page("privacy-policy.md")),
-    "terms.html": (f"{APP}: Terms", f"{APP} uses Apple's Standard End User License Agreement, with a short health disclaimer. Made by {MAKER}.", legal_page("terms-of-use.md")),
+    "index.html": (f"{APP}: today's run, set by last night", f"{APP} is a running coach for iPhone and Apple Watch. {COACH} reads your night, then sets today's run: as planned, easier, or rest.", home),
+    "privacy.html": (f"{APP}: Privacy policy", f"What {APP} reads, keeps and shares. No account, no server, no advertising.", legal_page("privacy-policy.md", "Privacy")),
+    "terms.html": (f"{APP}: Terms", f"{APP} uses Apple's Standard End User License Agreement, with a short health disclaimer. Made by {MAKER}.", legal_page("terms-of-use.md", "Terms")),
     "support.html": (f"{APP}: Support", f"Help with {APP}, and how to contact us.", support),
     "404.html": (f"{APP}: Page not found", f"This page isn't on {DOMAIN}.", not_found),
 }

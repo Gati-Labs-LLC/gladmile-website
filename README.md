@@ -2,7 +2,9 @@
 
 Gladmile's website, served by GitHub Pages at https://gladmile.app (the `CNAME` file sets the domain).
 
-Plain HTML and one stylesheet in the app's Open Road look: no cookies, no analytics, no outside fonts or scripts.
+Plain HTML and one stylesheet: no cookies, no analytics, no outside fonts or scripts. The structure follows the Gati Labs, Quiet Fitness and Rucktoise sites (dark hero with a gold glow, the run on iPhone and Apple Watch, hairline gold rules, numbered principles, dark footer); colours and type are the app's Open Road look (coach-kit `looks.json`).
+
+The run pictures (`assets/screen-run.jpg`, `assets/screen-watch-run.png`) are from the approved Open Road design. Swap in real screenshots once the App Store screenshots are made.
 
 - Pages: `index.html`, `privacy.html`, `terms.html`, `support.html`, `404.html`, all written by `python3 build.py`.
 - `legal/` holds copies of `Legal/privacy-policy.md` and `Legal/terms-of-use.md` from the app's repository

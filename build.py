@@ -41,6 +41,13 @@ def page(filename, title, description, body):
 <meta name="description" content="{html.escape(description)}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://{DOMAIN}/{"" if filename == "index.html" else filename}">
+<meta property="og:image" content="https://{DOMAIN}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{APP}: Today's run, set by last night. A run on iPhone and Apple Watch.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -130,14 +137,14 @@ home = f"""<section class="sky hero">
     <div class="hero-copy">
       <span class="label">{APP}. Coached by {COACH}.</span>
       <h1>Today's run, set by <em>last night.</em></h1>
-      <p class="lede">{COACH} reads how you slept and recovered, then sets today's run: as planned, easier, or rest. Your iPhone and Apple Watch guide every step, from the warm-up to the last stretch.</p>
+      <p class="lede">The running coach that keeps an eye on your recovery. {COACH} reads how you slept and recovered, then sets today's run: as planned, easier, or rest. You push on the days your body is ready and recover on the days it needs to, so every run moves you forward. From a first run to a marathon, with the iPhone and Apple Watch you already have.</p>
       <div class="from"><span class="pacer" aria-hidden="true"></span><span><small>From {COACH}</small>You slept well and your heart rate is steady. Today is a good day to run.</span></div>
       <div class="buttons"><a class="btn gold" href="#how">See how it works</a><a class="btn line" href="/privacy.html">Privacy</a></div>
       <div class="facts"><span>Coming soon to the App Store</span><span>iPhone and Apple Watch</span><span>No account</span></div>
     </div>
-    <div class="devices" role="img" aria-label="A run in {APP} on iPhone and Apple Watch: the main run, 6 minutes 18 seconds left in this step, walk next for 1 minute 30, heart rate 132">
-      <div class="phone"><img src="/assets/screen-run.jpg" alt="" width="780" height="1688"><span class="island" aria-hidden="true"></span></div>
-      <div class="watch"><span class="band" aria-hidden="true"></span><div class="case"><span class="crown" aria-hidden="true"></span><span class="side-button" aria-hidden="true"></span><div class="face"><img src="/assets/screen-watch-run.png" alt="" width="380" height="472"></div></div></div>
+    <div class="devices" role="img" aria-label="An easy run in {APP} on iPhone and Apple Watch: the main run with about 3 minutes left, a 5-minute cool-down next, 0.46 miles at 10 minutes 32 seconds a mile">
+      <div class="phone"><img src="/assets/screen-run.jpg" alt="" width="780" height="1694"></div>
+      <div class="watch"><span class="band" aria-hidden="true"></span><div class="case"><span class="crown" aria-hidden="true"></span><span class="side-button" aria-hidden="true"></span><div class="face"><img src="/assets/screen-watch-run.png" alt="" width="416" height="496"></div></div></div>
     </div>
   </div>
 </section>
@@ -146,6 +153,24 @@ home = f"""<section class="sky hero">
     <div><b>2<small>min</small></b><span>to set up. Pick your run days and your goal.</span></div>
     <div><b>10<small>min</small></b><span>for a first run with no questions. Just time, distance and pace.</span></div>
     <div><b>0<small>accounts</small></b><span>Your readings stay on your iPhone and Apple Watch.</span></div>
+  </div>
+</section>
+<section class="for-who">
+  <div class="wrap">
+    <div class="center stack"><span class="label">For every runner</span><h2>Your first run, or <em>your next marathon.</em></h2><p class="lede">Pick your goal in setup. {COACH} builds the plan around it, then sets each day by how you recovered.</p></div>
+    <div class="who">
+      <article><span class="tag" style="--c:var(--recover)">New to running</span><h3>Start with walk and run steps.</h3><p>Short runs between easy walks, growing a little each week until you run without stopping. No experience needed.</p></article>
+      <article><span class="tag" style="--c:var(--easy)">Running for fitness</span><h3>Keep a steady week.</h3><p>Run on the days you choose, with a plan that holds you at a pace you can keep for years. Missed a day? The plan eases, no catching up.</p></article>
+      <article><span class="tag" style="--c:var(--work)">Training for a race</span><h3>5K, 10K, half or full marathon.</h3><p>Set race day. The plan builds week by week, adds harder sessions when you're ready, and eases off before the race so you start fresh.</p></article>
+    </div>
+  </div>
+</section>
+<section class="wear" style="padding-top:0">
+  <div class="wrap">
+    <div class="wear-card">
+      <div><span class="label">Works with what you wear</span><h3 style="margin-top:14px">Recovery from the devices you already have.</h3><p>{APP} reads sleep, heart rate and heart rate variability from Apple Health. Apple Watch works on its own, and so do Oura, WHOOP and any other device that saves these readings to Apple Health.</p></div>
+      <div class="wear-chips"><span>Apple Watch</span><span>iPhone</span><span>Oura</span><span>WHOOP</span><span>Apple Health</span></div>
+    </div>
   </div>
 </section>
 <section id="how">
@@ -180,7 +205,8 @@ home = f"""<section class="sky hero">
 <section>
   <div class="narrow">
     <div class="center stack" style="margin-bottom:40px"><h2>Questions</h2></div>
-    <details><summary>What do I need?</summary><p>An iPhone, and an Apple Watch for the readings and the taps during a run. {APP} reads sleep, heart rate and heart rate variability from Apple Health, so another device that saves them there works too.</p></details>
+    <details><summary>What do I need?</summary><p>An iPhone and an Apple Watch. The Watch guides your runs, and {APP} reads your recovery from Apple Health, so Oura, WHOOP or any other device that saves sleep, heart rate and heart rate variability there works too.</p></details>
+    <details><summary>Is it for beginners or experienced runners?</summary><p>Both. New runners start with walk and run steps. Experienced runners pick a goal, such as a 10K or a marathon, and set race day. Everyone gets each day set by how they recovered.</p></details>
     <details><summary>Is this medical advice?</summary><p>No. {APP} is for general fitness only. Consider talking to your doctor before you start a new exercise program, and stop if something feels wrong.</p></details>
     <details><summary>When can I get it?</summary><p>{APP} is coming soon to the App Store. Write to <a href="mailto:{EMAIL}">{EMAIL}</a> and we'll tell you when it's out.</p></details>
     <details><summary>How do I get in touch?</summary><p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>. More help is on the <a href="/support.html">support page</a>.</p></details>
@@ -215,7 +241,7 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
 not_found = page_head("Page not found", "This page isn't here.", 'The link may be old. <a href="/">Go to the home page</a>.')
 
 pages = {
-    "index.html": (f"{APP}: today's run, set by last night", f"{APP} is a running coach for iPhone and Apple Watch. {COACH} reads your night, then sets today's run: as planned, easier, or rest.", home),
+    "index.html": (f"{APP}: today's run, set by last night", f"{APP} is the running coach that keeps an eye on your recovery, from a first run to a marathon, with your iPhone and Apple Watch. Works with Oura, WHOOP and Apple Health.", home),
     "privacy.html": (f"{APP}: Privacy policy", f"What {APP} reads, keeps and shares. No account, no server, no advertising.", legal_page("privacy-policy.md", "Privacy")),
     "terms.html": (f"{APP}: Terms", f"{APP} uses Apple's Standard End User License Agreement, with a short health disclaimer. Made by {MAKER}.", legal_page("terms-of-use.md", "Terms")),
     "support.html": (f"{APP}: Support", f"Help with {APP}, and how to contact us.", support),

@@ -180,3 +180,22 @@ footer .legal { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(
 footer .legal p + p { margin-top: 6px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+
+/* For every runner */
+.who { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 24px); margin-top: clamp(44px, 6vw, 64px); }
+@media (max-width: 860px) { .who { grid-template-columns: 1fr; } }
+.who article { position: relative; background: var(--panel); border: 1px solid var(--hair); border-radius: var(--radius); padding: clamp(24px, 3.4vw, 36px); display: grid; gap: 12px; align-content: start; }
+.who article::before { content: ""; position: absolute; top: -1px; left: clamp(24px, 3.4vw, 36px); width: 48px; height: 3px; border-radius: 2px; background: var(--c, var(--gold)); }
+.who article:nth-child(1) { --c: var(--recover); } .who article:nth-child(2) { --c: var(--easy); } .who article:nth-child(3) { --c: var(--work); }
+.who .tag { font: 600 .72rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.who p { color: var(--muted); }
+
+/* Works with what you wear */
+.wear-card { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(28px, 4.5vw, 52px); border-radius: var(--radius); background: linear-gradient(135deg, var(--sky-top), var(--night)); color: var(--on-night); position: relative; overflow: hidden; }
+.wear-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(420px 300px at 100% 0%, rgba(246,192,78,.22), transparent 70%); pointer-events: none; }
+.wear-card > * { position: relative; }
+.wear-card .label { color: var(--gold-bright); }
+.wear-card p { color: var(--on-night-muted); margin-top: 12px; }
+.wear-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.wear-chips span { padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(243,241,234,.22); background: rgba(255,255,255,.06); font-weight: 600; font-size: .95rem; }
+@media (max-width: 760px) { .wear-card { grid-template-columns: 1fr; } .wear-chips { justify-content: flex-start; } }

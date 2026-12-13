@@ -70,7 +70,7 @@ def page(filename, title, description, body):
       </div>
       <div>
         <h3>{APP}</h3>
-        <ul><li><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms</a></li><li>Made by <a href="https://gati-labs.com">{MAKER}</a></li></ul>
+        <ul><li><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms</a></li><li><a href="/privacy.html#consumer-health-data">Consumer health data</a></li><li>Made by <a href="https://gati-labs.com">{MAKER}</a></li></ul>
       </div>
     </div>
     <div class="legal">
@@ -100,7 +100,9 @@ def markdown_to_html(md):
         if block.startswith("# "):
             out.append(f"<h1>{inline(block[2:])}</h1>")
         elif block.startswith("## "):
-            out.append(f"<h2>{inline(block[3:])}</h2>")
+            heading = block[3:]
+            anchor = re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-")
+            out.append(f'<h2 id="{anchor}">{inline(heading)}</h2>')
         elif re.fullmatch(r"_.*_", block, flags=re.S):
             out.append(f'<p class="status">{inline(block[1:-1])}</p>')
         elif block.startswith("- "):

@@ -18,6 +18,7 @@ COACH = "Pacer"
 DOMAIN = "gladmile.app"
 MAKER = "Gati Labs LLC"
 EMAIL = f"hello@{DOMAIN}"
+BETA = "https://testflight.apple.com/join/PsJ1r1hY"  # TestFlight public link for the open beta (50 testers)
 
 root = pathlib.Path(__file__).resolve().parent
 # The stylesheet link carries a short fingerprint of style.css, so a browser never shows a new page with an old, cached stylesheet.
@@ -134,8 +135,8 @@ home = f"""<section class="sky hero">
       <h1>Today's run, set by <em>last night.</em></h1>
       <p class="lede">{COACH} reads how you slept and recovered, then sets today's run: as planned, easier, or rest. Your iPhone and Apple Watch guide every step, from the warm-up to the last stretch.</p>
       <div class="from"><span class="pacer" aria-hidden="true"></span><span><small>From {COACH}</small>You slept well and your heart rate is steady. Today is a good day to run.</span></div>
-      <div class="buttons"><a class="btn gold" href="#how">See how it works</a><a class="btn line" href="/privacy.html">Privacy</a></div>
-      <div class="facts"><span>Coming soon to the App Store</span><span>iPhone and Apple Watch</span><span>No account</span></div>
+      <div class="buttons"><a class="btn gold" href="{BETA}">Join the beta</a><a class="btn line" href="#how">See how it works</a></div>
+      <div class="facts"><span>Free beta on TestFlight</span><span>iPhone and Apple Watch</span><span>No account</span></div>
     </div>
     <div class="devices" role="img" aria-label="A run in {APP} on iPhone and Apple Watch: the main run, 6 minutes 18 seconds left in this step, walk next for 1 minute 30, heart rate 132">
       <div class="phone"><img src="/assets/screen-run.jpg" alt="" width="780" height="1688"><span class="island" aria-hidden="true"></span></div>
@@ -184,14 +185,15 @@ home = f"""<section class="sky hero">
     <div class="center stack" style="margin-bottom:40px"><h2>Questions</h2></div>
     <details><summary>What do I need?</summary><p>An iPhone, and an Apple Watch for the readings and the taps during a run. {APP} reads sleep, heart rate and heart rate variability from Apple Health, so another device that saves them there works too.</p></details>
     <details><summary>Is this medical advice?</summary><p>No. {APP} is for general fitness only. Consider talking to your doctor before you start a new exercise program, and stop if something feels wrong.</p></details>
-    <details><summary>When can I get it?</summary><p>{APP} is coming soon to the App Store. Write to <a href="mailto:{EMAIL}">{EMAIL}</a> and we'll tell you when it's out.</p></details>
+    <details><summary>When can I get it?</summary><p>Now, as a free beta. <a href="{BETA}">Join the beta</a> on your iPhone and Apple's TestFlight app installs {APP}. It comes to the App Store after the beta.</p></details>
     <details><summary>How do I get in touch?</summary><p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>. More help is on the <a href="/support.html">support page</a>.</p></details>
   </div>
 </section>
 <section class="sky closing center">
   <div class="wrap stack">
     <h2>Let's <em>run.</em></h2>
-    <p class="lede">Coming soon to the App Store, for iPhone and Apple Watch.</p>
+    <p class="lede">Free beta through Apple's TestFlight app, for iPhone and Apple Watch.</p>
+    <div class="buttons"><a class="btn gold" href="{BETA}">Join the beta</a></div>
   </div>
 </section>"""
 

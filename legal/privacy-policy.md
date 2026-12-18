@@ -1,6 +1,6 @@
 # Gladmile: Privacy policy
 
-_Effective December 13, 2026_
+_Effective December 15, 2026_
 
 Gladmile is made by Gati Labs LLC, a New York limited liability company ("we" and "us" here). It's built so your health data stays with you: on your iPhone and Apple Watch. It has no account, no server, no advertising and no AI models, and it doesn't use outside analytics or tracking tools. This policy explains what it reads, what it keeps, and the few times anything leaves your iPhone, always because you chose to send it. Questions: hello@gladmile.app.
 
@@ -10,7 +10,7 @@ Your health data is read from Apple Health and used on your iPhone and Apple Wat
 
 ## What Gladmile reads from Apple Health
 
-With your permission, Gladmile reads your sleep, heart rate, heart rate variability, resting heart rate, breathing rate, wrist temperature, weight, height, date of birth and biological sex, your workouts and how hard they felt (workout effort, from iOS 18), and the walking and running distance of your runs. These readings can come from your Apple Watch or from another device or app that saves them to Apple Health, such as WHOOP or Oura. Gladmile uses them only on your iPhone and Apple Watch, to set each day's run and your easy heart rate, measure your runs and show your progress and insights. It reads new readings in the background as they arrive, so the day's run is ready when you wake. It notes which device each reading came from, and the main device you choose in Settings, only on your iPhone.
+With your permission, Gladmile reads your sleep, heart rate, heart rate variability, resting heart rate, breathing rate, wrist temperature, weight, height, date of birth and biological sex, your workouts and how hard they felt (workout effort, from iOS 18), the walking and running distance of your runs, and the periods and ovulation tests you log in cycle tracking. Cycle tracking is used only to tell when a small rise in wrist temperature after ovulation is normal for you, so it isn't read as strain. These readings can come from your Apple Watch or from another device or app that saves them to Apple Health, such as WHOOP or Oura. Gladmile uses them only on your iPhone and Apple Watch, to set each day's run and your easy heart rate, measure your runs and show your progress and insights. It reads new readings in the background as they arrive, so the day's run is ready when you wake. It notes which device each reading came from, and the main device you choose in Settings, only on your iPhone.
 
 ## What Gladmile writes to Apple Health
 
@@ -22,7 +22,7 @@ Gladmile uses your location only during a run, on the device that records it, to
 
 ## What Gladmile keeps on your iPhone
 
-Your answers from setup and Settings, the runs you record (their date, time, distance, splits and pauses), your check-ins, including any pain or illness you report, and each morning's status (such as green, yellow or red). Your plan is worked out again from these. Gladmile doesn't keep copies of your Apple Health readings: it reads them from Apple Health when it needs them. What it keeps stays on your iPhone and Apple Watch, which talk to each other directly. It isn't sent to us or anyone else, and isn't synced to iCloud. It is included in your iPhone's iCloud Backup if you use iCloud Backup, which Apple encrypts and only you can restore. To keep it out of the backup, turn off Include in iCloud Backup in Settings.
+Your answers from setup and Settings, the runs you record (their date, time, distance, splits and pauses), your check-ins, including any pain, illness or tiredness you report, and each morning's status (such as green, yellow or red). Your plan is worked out again from these. Gladmile doesn't keep copies of your Apple Health readings: it reads them from Apple Health when it needs them. What it keeps stays on your iPhone and Apple Watch, which talk to each other directly. It isn't sent to us or anyone else, and isn't synced to iCloud. It is included in your iPhone's iCloud Backup if you use iCloud Backup, which Apple encrypts and only you can restore. To keep it out of the backup, turn off Include in iCloud Backup in Settings.
 
 ## The safety check
 
@@ -66,7 +66,7 @@ Gladmile never uses Apple Health data for advertising, marketing or data mining,
 
 ## Consumer health data
 
-Some US state laws, such as Washington's My Health My Data Act, call information about your health consumer health data. Here is what that means for Gladmile. The categories it reads are the Apple Health readings listed above, plus the pain or illness you note in check-ins. The source is Apple Health, your Apple Watch and what you tell the app. The purpose is to set each day's run, measure your runs and show your progress. It's used only on your devices, with your permission through Apple's prompts. We don't collect it on any server, and we never sell or share it. You can see it, delete it or withdraw your permission as described under Your rights.
+Some US state laws, such as Washington's My Health My Data Act, call information about your health consumer health data. Here is what that means for Gladmile. The categories it reads are the Apple Health readings listed above, plus the pain, illness or tiredness you note in check-ins. The source is Apple Health, your Apple Watch and what you tell the app. The purpose is to set each day's run, measure your runs and show your progress. It's used only on your devices, with your permission through Apple's prompts. We don't collect it on any server, and we never sell or share it. You can see it, delete it or withdraw your permission as described under Your rights.
 
 ## Keeping your data safe
 

@@ -1,6 +1,6 @@
 # Gladmile: Terms
 
-_Version gladmile-2026-12-04-eula. Apple's Standard End User License Agreement applies, with this health disclaimer._
+_Version gladmile-2026-12-15-eula. Apple's Standard End User License Agreement applies, with this health disclaimer._
 
 ## Licence
 

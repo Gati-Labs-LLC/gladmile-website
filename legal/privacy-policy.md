@@ -1,6 +1,6 @@
 # Gladmile: Privacy policy
 
-_Effective December 15, 2026_
+_Effective December 23, 2026_
 
 Gladmile is made by Gati Labs LLC, a New York limited liability company ("we" and "us" here). It's built so your health data stays with you: on your iPhone and Apple Watch. It has no account, no server, no advertising and no AI models, and it doesn't use outside analytics or tracking tools. This policy explains what it reads, what it keeps, and the few times anything leaves your iPhone, always because you chose to send it. Questions: hello@gladmile.app.
 
@@ -22,7 +22,11 @@ Gladmile uses your location only during a run, on the device that records it, to
 
 ## What Gladmile keeps on your iPhone
 
-Your answers from setup and Settings, the runs you record (their date, time, distance, splits and pauses), your check-ins, including any pain, illness or tiredness you report, and each morning's status (such as green, yellow or red). Your plan is worked out again from these. Gladmile doesn't keep copies of your Apple Health readings: it reads them from Apple Health when it needs them. What it keeps stays on your iPhone and Apple Watch, which talk to each other directly. It isn't sent to us or anyone else, and isn't synced to iCloud. It is included in your iPhone's iCloud Backup if you use iCloud Backup, which Apple encrypts and only you can restore. To keep it out of the backup, turn off Include in iCloud Backup in Settings.
+Your answers from setup and Settings, the runs you record (their date, time, distance, splits and pauses), your check-ins, including any pain, illness or tiredness you report, and each morning's status (such as green, yellow or red). Your plan is worked out again from these. Everything else it reads from Apple Health when it needs it. What it keeps stays on your iPhone and Apple Watch, which talk to each other directly. It isn't sent to us or anyone else, and isn't synced to iCloud. It is included in your iPhone's iCloud Backup if you use iCloud Backup, which Apple encrypts and only you can restore. To keep it out of the backup, turn off Include in iCloud Backup in Settings. So that a day's color holds, Gladmile also keeps the recovery readings it came from on your iPhone. They are never in iCloud Backup or in the export file, and each new day's readings replace the day before's. The same goes for your weight and height when they come from Apple Health and the sleep need worked out from your nights: they're kept only on your iPhone, and a new iPhone reads them from Apple Health again. A weight or height you type yourself is backed up with your other answers.
+
+## One morning across our apps
+
+Gati Labs LLC makes other coaching apps: Quiet Fitness, Ojana and Rucktoise. If you use more than one, they show the same recovery each morning. The first app with last night's readings keeps them in a folder on your iPhone that only these apps can open: recent nights' sleep, heart rate, heart rate variability, breathing and wrist temperature, your recent training load, today's check-in answers, when you started your first workout today and the sleep need you chose. Your recovery can take cycle tracking into account, but your periods and ovulation tests are never written there. The folder stays on your iPhone, is left out of iCloud Backup, and each new day's readings and answers replace the day before's.
 
 ## The safety check
 
@@ -62,7 +66,7 @@ Apple handles payment for subscriptions and free trials. Gladmile learns only wh
 
 ## What Gladmile never does
 
-Gladmile never uses Apple Health data for advertising, marketing or data mining, never sells or rents it, never shares it with anyone, and never stores it in iCloud apart from your own encrypted iCloud Backup described above. We don't sell or share personal information, as California law defines those words, and we don't track you across other companies' apps or websites. Gladmile has no ads and no account.
+Gladmile never uses Apple Health data for advertising, marketing or data mining, never sells or rents it, never shares it with any other company, and never stores it in iCloud apart from your own encrypted iCloud Backup described above. We don't sell or share personal information, as California law defines those words, and we don't track you across other companies' apps or websites. Gladmile has no ads and no account.
 
 ## Consumer health data
 
@@ -74,7 +78,7 @@ What Gladmile keeps is protected by your iPhone's own encryption and your passco
 
 ## How long data is kept, and deleting it
 
-What Gladmile keeps stays until you delete it. Delete all data in Settings removes everything Gladmile keeps, apart from the Keychain records described above. Deleting the app removes the rest. Data in Apple Health, including runs Gladmile saved there, stays under your control in the Health app. You can turn off Apple Health access in your iPhone's Settings (Privacy & Security, then Health), and location, camera, photos and Apple Music in your iPhone's Settings under Gladmile. Gladmile works with whatever you allow.
+What Gladmile keeps stays until you delete it. Delete all data in Settings removes everything Gladmile keeps, apart from the Keychain records described above, and clears the folder it shares with our other apps. Deleting the app removes the rest. Data in Apple Health, including runs Gladmile saved there, stays under your control in the Health app. You can turn off Apple Health access in your iPhone's Settings (Privacy & Security, then Health), and location, camera, photos and Apple Music in your iPhone's Settings under Gladmile. Gladmile works with whatever you allow.
 
 ## Your rights
 

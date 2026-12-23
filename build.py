@@ -207,7 +207,7 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
 <h2>My readings are missing.</h2>
 <p>Check that {APP} can read Apple Health: open the Health app, tap your picture, then Apps, then {APP}, and turn on the readings. Your Watch or other device also needs to have synced last night's data to your iPhone, which can take a little while after you wake.</p>
 <h2>How do I move my data to a new iPhone?</h2>
-<p>{APP}'s data is included in your iPhone's iCloud Backup unless you turn that off in the app's settings. You can also use Export my data, then Import my data on the new iPhone.</p>
+<p>Your history and progress come back from your iCloud Backup, unless you turn off Include in iCloud Backup in Settings. Your Apple Health readings aren't in that backup. {APP} reads them again from Apple Health, so keep Health turned on in your iPhone's iCloud settings too. You can also use Export my data in Settings, then Import my data on the new iPhone.</p>
 <h2>Why is there a safety check?</h2>
 <p>Setup ends with a short list, such as a heart condition or a recent injury. If any applies, {APP} plans no runs until you tap My doctor says I'm OK in the app's settings. Only your answer is kept, never which item applied.</p>
 <h2>How do I delete my data?</h2>

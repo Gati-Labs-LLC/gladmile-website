@@ -18,6 +18,7 @@ COACH = "Pacer"
 DOMAIN = "gladmile.app"
 MAKER = "Gati Labs LLC"
 EMAIL = f"hello@{DOMAIN}"
+BETA = "https://testflight.apple.com/join/PsJ1r1hY"  # TestFlight public link for the open beta (50 testers)
 
 root = pathlib.Path(__file__).resolve().parent
 # The stylesheet link carries a short fingerprint of style.css, so a browser never shows a new page with an old, cached stylesheet.
@@ -77,7 +78,7 @@ def page(filename, title, description, body):
       </div>
       <div>
         <h3>{APP}</h3>
-        <ul><li><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms</a></li><li>Made by <a href="https://gati-labs.com">{MAKER}</a></li></ul>
+        <ul><li><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms</a></li><li><a href="/privacy.html#consumer-health-data">Consumer health data</a></li><li>Made by <a href="https://gati-labs.com">{MAKER}</a></li></ul>
       </div>
     </div>
     <div class="legal">
@@ -107,7 +108,9 @@ def markdown_to_html(md):
         if block.startswith("# "):
             out.append(f"<h1>{inline(block[2:])}</h1>")
         elif block.startswith("## "):
-            out.append(f"<h2>{inline(block[3:])}</h2>")
+            heading = block[3:]
+            anchor = re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-")
+            out.append(f'<h2 id="{anchor}">{inline(heading)}</h2>')
         elif re.fullmatch(r"_.*_", block, flags=re.S):
             out.append(f'<p class="status">{inline(block[1:-1])}</p>')
         elif block.startswith("- "):
@@ -139,8 +142,8 @@ home = f"""<section class="sky hero">
       <h1>Today's run, set by <em>last night.</em></h1>
       <p class="lede">The running coach that keeps an eye on your recovery. {COACH} reads how you slept and recovered, then sets today's run: as planned, easier, or rest. You push on the days your body is ready and recover on the days it needs to, so every run moves you forward. From a first run to a marathon, with the iPhone and Apple Watch you already have.</p>
       <div class="from"><span class="pacer" aria-hidden="true"></span><span><small>From {COACH}</small>You slept well and your heart rate is steady. Today is a good day to run.</span></div>
-      <div class="buttons"><a class="btn gold" href="#how">See how it works</a><a class="btn line" href="/privacy.html">Privacy</a></div>
-      <div class="facts"><span>Coming soon to the App Store</span><span>iPhone and Apple Watch</span><span>No account</span></div>
+      <div class="buttons"><a class="btn gold" href="{BETA}">Join the beta</a><a class="btn line" href="#how">See how it works</a></div>
+      <div class="facts"><span>Free beta on TestFlight</span><span>iPhone and Apple Watch</span><span>No account</span></div>
     </div>
     <div class="devices" role="img" aria-label="An easy run in {APP} on iPhone and Apple Watch: the main run with about 3 minutes left, a 5-minute cool-down next, 0.46 miles at 10 minutes 32 seconds a mile">
       <div class="phone"><img src="/assets/screen-run.jpg" alt="" width="780" height="1694"></div>
@@ -208,14 +211,15 @@ home = f"""<section class="sky hero">
     <details><summary>What do I need?</summary><p>An iPhone and an Apple Watch. The Watch guides your runs, and {APP} reads your recovery from Apple Health, so Oura, WHOOP or any other device that saves sleep, heart rate and heart rate variability there works too.</p></details>
     <details><summary>Is it for beginners or experienced runners?</summary><p>Both. New runners start with walk and run steps. Experienced runners pick a goal, such as a 10K or a marathon, and set race day. Everyone gets each day set by how they recovered.</p></details>
     <details><summary>Is this medical advice?</summary><p>No. {APP} is for general fitness only. Consider talking to your doctor before you start a new exercise program, and stop if something feels wrong.</p></details>
-    <details><summary>When can I get it?</summary><p>{APP} is coming soon to the App Store. Write to <a href="mailto:{EMAIL}">{EMAIL}</a> and we'll tell you when it's out.</p></details>
+    <details><summary>When can I get it?</summary><p>Now, as a free beta. <a href="{BETA}">Join the beta</a> on your iPhone and Apple's TestFlight app installs {APP}. It comes to the App Store after the beta.</p></details>
     <details><summary>How do I get in touch?</summary><p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>. More help is on the <a href="/support.html">support page</a>.</p></details>
   </div>
 </section>
 <section class="sky closing center">
   <div class="wrap stack">
     <h2>Let's <em>run.</em></h2>
-    <p class="lede">Coming soon to the App Store, for iPhone and Apple Watch.</p>
+    <p class="lede">Free beta through Apple's TestFlight app, for iPhone and Apple Watch.</p>
+    <div class="buttons"><a class="btn gold" href="{BETA}">Join the beta</a></div>
   </div>
 </section>"""
 
@@ -229,7 +233,7 @@ support = page_head("Support", "We're glad to help.", "Write to us any time.") +
 <h2>My readings are missing.</h2>
 <p>Check that {APP} can read Apple Health: open the Health app, tap your picture, then Apps, then {APP}, and turn on the readings. Your Watch or other device also needs to have synced last night's data to your iPhone, which can take a little while after you wake.</p>
 <h2>How do I move my data to a new iPhone?</h2>
-<p>{APP}'s data is included in your iPhone's iCloud Backup unless you turn that off in the app's settings. You can also use Export my data, then Import my data on the new iPhone.</p>
+<p>Your history and progress come back from your iCloud Backup, unless you turn off Include in iCloud Backup in Settings. Your Apple Health readings aren't in that backup. {APP} reads them again from Apple Health, so keep Health turned on in your iPhone's iCloud settings too. You can also use Export my data in Settings, then Import my data on the new iPhone.</p>
 <h2>Why is there a safety check?</h2>
 <p>Setup ends with a short list, such as a heart condition or a recent injury. If any applies, {APP} plans no runs until you tap My doctor says I'm OK in the app's settings. Only your answer is kept, never which item applied.</p>
 <h2>How do I delete my data?</h2>

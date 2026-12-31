@@ -1,6 +1,6 @@
 # Gladmile: Privacy policy
 
-_Effective December 24, 2026_
+_Effective December 30, 2026_
 
 Gladmile is made by Gati Labs LLC, a New York limited liability company ("we" and "us" here). It's built so your health data stays with you: on your iPhone and Apple Watch. It has no account, no server, no advertising and no AI models, and it doesn't use outside analytics or tracking tools. This policy explains what it reads, what it keeps, and the few times anything leaves your iPhone, always because you chose to send it. Questions: hello@gladmile.app.
 
@@ -78,7 +78,7 @@ What Gladmile keeps is protected by your iPhone's own encryption and your passco
 
 ## How long data is kept, and deleting it
 
-What Gladmile keeps stays until you delete it. Delete all data in Settings removes everything Gladmile keeps, apart from the Keychain records described above, and clears the folder it shares with our other apps. Deleting the app removes the rest. Data in Apple Health, including runs Gladmile saved there, stays under your control in the Health app. You can turn off Apple Health access in your iPhone's Settings (Privacy & Security, then Health), and location, camera, photos and Apple Music in your iPhone's Settings under Gladmile. Gladmile works with whatever you allow.
+What Gladmile keeps stays until you delete it. Delete all data in Settings removes everything Gladmile keeps, apart from the Keychain records described above, and clears the folder it shares with our other apps. Two small settings stay as well: whether you include your data in iCloud Backup, so a backup you turned off stays off, and the random codes of your last runs, with no dates or details, so a late message from your Apple Watch can't bring a deleted run back. Deleting the app removes the rest. Data in Apple Health, including runs Gladmile saved there, stays under your control in the Health app. You can turn off Apple Health access in your iPhone's Settings (Privacy & Security, then Health), and location, camera, photos and Apple Music in your iPhone's Settings under Gladmile. Gladmile works with whatever you allow.
 
 ## Your rights
 
@@ -90,7 +90,11 @@ Your data stays on your iPhone and Apple Watch, so it isn't transferred anywhere
 
 ## Children
 
-Gladmile is for ages 13 and up and isn't meant for children under 13. If you're under 18, use it only with a parent's or guardian's permission. We don't knowingly collect any data from children under 13. If you think a child under 13 has emailed us, write to hello@gladmile.app and we'll delete it.
+Gladmile is for ages 13 and up and isn't meant for children under 13. If you're under 18, use it only with a parent's or guardian's permission. Where a law requires it, Gladmile asks Apple, when you open it, whether you're 13 or older. Apple tells it only that, never your birthday. The answer stays on your iPhone and is used for nothing else. If you're under 13, Gladmile keeps a note of that on your iPhone, never in a backup, and stays closed. We don't knowingly collect any data from children under 13. If you think a child under 13 has emailed us, write to hello@gladmile.app and we'll delete it.
+
+## Our website
+
+gladmile.app has no cookies, no analytics and no forms. GitHub Pages hosts it, and GitHub may record visitors' IP addresses for security, under GitHub's own privacy statement. The app opens the site only when you tap a link to it.
 
 ## Changes to this policy
 
